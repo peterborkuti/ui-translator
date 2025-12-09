@@ -69,10 +69,9 @@ public class TranslateDirectory {
         }
 
         Map<String, String> enTranslations = enTranslationFile.getTranslationData().getTranslations();
-        List<TranslationFile> translatedFiles = EUROPEAN_LANGUAGES.stream().map(lang ->
-                createTranslation(enTranslations, translationFiles.get(lang), dir, lang)).collect(Collectors.toList());
-
-        translatedFiles.forEach(this::writeTranslationFile);
+        EUROPEAN_LANGUAGES.stream()
+                .map(lang -> createTranslation(enTranslations, translationFiles.get(lang), dir, lang))
+                .forEach(this::writeTranslationFile);
     }
 
     private void writeTranslationFile(TranslationFile translationFile) {

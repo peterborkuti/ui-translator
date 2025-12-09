@@ -1,10 +1,12 @@
 package hu.bp.uitranslator.translate;
 
+import org.springframework.boot.autoconfigure.condition.ConditionalOnProperty;
 import org.springframework.stereotype.Service;
 
 import java.util.List;
 
 @Service
+@ConditionalOnProperty(havingValue = "mock", prefix = "ui.translator", name = "translator.impl")
 public class TranslatorMockImpl implements  Translator {
     @Override
     public String translate(String text, String sourceLang, String targetLang) {
