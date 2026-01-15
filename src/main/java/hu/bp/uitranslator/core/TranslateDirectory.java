@@ -24,8 +24,8 @@ import java.util.stream.Stream;
 @Slf4j
 public class TranslateDirectory {
     private final TranslateMap translateMap;
-    private static final List<String> EUROPEAN_LANGUAGES = List.of(
-            "es", "fr", "de", "it", "pt", "nl", "sv", "da", "fi", "no", "pl", "cs", "hu", "ro", "bg", "el", "hr", "sk", "sl", "lt", "lv", "et"
+    public static final List<String> EUROPEAN_LANGUAGES = List.of(
+            "es", "fr", "de", "it", "pt", "nl", "mt", "ga","sv", "da", "fi", "no", "pl", "cs", "hu", "ro", "bg", "el", "hr", "sk", "sl", "lt", "lv", "et"
     );
 
     @Value

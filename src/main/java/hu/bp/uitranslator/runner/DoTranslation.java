@@ -1,5 +1,6 @@
 package hu.bp.uitranslator.runner;
 
+import hu.bp.uitranslator.core.TranslateDirectory;
 import hu.bp.uitranslator.translate.Translator;
 import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
@@ -19,7 +20,7 @@ public class DoTranslation {
     private final Translator translator;
     @Value("${ui.translator.test.text:}")
     private String text;
-    @Value("${ui.translator.test.to-language:hu}")
+    @Value("${ui.translator.test.to-language:}")
     private String toLanguage;
 
     @EventListener(ApplicationReadyEvent.class)
@@ -29,6 +30,13 @@ public class DoTranslation {
             return;
         }
 
-        log.info("Translation:{}", translator.translate(text, "en", toLanguage));
+        if (toLanguage == null || toLanguage.isEmpty()) {
+            for (String lang : TranslateDirectory.EUROPEAN_LANGUAGES) {
+                log.info("Translation to {}: {}", lang, translator.translate(text, "en", lang));
+            }
+        }
+        else {
+            log.info("Translation:{}", translator.translate(text, "en", toLanguage));
+        }
     }
 }
